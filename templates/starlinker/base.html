@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StarLinker</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-light">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black px-3">
+    <div class="container-fluid">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            🚀 StarLinker
+        </a>
+
+        <!-- MOBILE TOGGLE -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAV LINKS -->
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'missions' %}">Missions</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'agencies_list' %}">Agencies</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'iss_tracker' %}">ISS Tracker</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'astronauts' %}">Astronauts</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'satellites_live' %}">Satellites</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'ask_ai' %}">AI Assistant</a>
+                </li>
+
+                <li class="nav-item">
+    <a class="nav-link" href="{% url 'digital_twin' %}">Digital Twin</a>
+</li>
+
+
+            </ul>
+
+            <!-- RIGHT SIDE AUTH -->
+            <ul class="navbar-nav">
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'my_missions' %}">My Missions</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}">
+                            Hi, {{ user.username }}
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="{% url 'logout' %}">Logout</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'signup' %}">Signup</a>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= PAGE CONTENT ================= -->
+<main class="container-fluid py-4">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center text-secondary py-3">
+    StarLinker • Space Missions & Satellite Database
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

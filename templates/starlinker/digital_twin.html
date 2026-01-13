@@ -1,0 +1,97 @@
+{% extends "starlinker/base.html" %}
+{% load static %}
+
+{% block title %}Digital Twin – StarLinker{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+
+    <div class="text-center mb-3">
+        <h2>🌍 Digital Twin of Earth (Orbital Space)</h2>
+        <p class="text-muted">
+            Real-time 3D visualization of Earth and satellites using WebGL
+        </p>
+    </div>
+
+    <!-- 3D CONTAINER -->
+    <div id="cesiumContainer" style="width:100%; height:80vh; border-radius:12px;"></div>
+
+</div>
+
+<!-- ================== CESIUM (3D ENGINE) ================== -->
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.113/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.113/Build/Cesium/Cesium.js"></script>
+
+<script>
+    // CREATE VIEWER
+    const viewer = new Cesium.Viewer("cesiumContainer", {
+        timeline: false,
+        animation: false,
+        baseLayerPicker: false,
+        geocoder: false,
+        homeButton: false,
+        sceneModePicker: false,
+        navigationHelpButton: false
+    });
+
+    // ENABLE REALISTIC LIGHTING (DAY / NIGHT)
+    viewer.scene.globe.enableLighting = true;
+
+    // SET CAMERA POSITION
+    viewer.camera.setView({
+        destination: Cesium.Cartesian3.fromDegrees(78.9629, 20.5937, 20000000)
+    });
+
+    // ================== SATELLITES ==================
+
+    // ISS
+    viewer.entities.add({
+        name: "International Space Station",
+        position: Cesium.Cartesian3.fromDegrees(0, 0, 420000),
+        point: {
+            pixelSize: 10,
+            color: Cesium.Color.YELLOW
+        },
+        label: {
+            text: "ISS",
+            font: "14px sans-serif",
+            pixelOffset: new Cesium.Cartesian2(0, -20),
+            fillColor: Cesium.Color.WHITE
+        }
+    });
+
+    // HUBBLE
+    viewer.entities.add({
+        name: "Hubble Space Telescope",
+        position: Cesium.Cartesian3.fromDegrees(-75, 40, 540000),
+        point: {
+            pixelSize: 8,
+            color: Cesium.Color.CYAN
+        },
+        label: {
+            text: "Hubble",
+            font: "13px sans-serif",
+            pixelOffset: new Cesium.Cartesian2(0, -20),
+            fillColor: Cesium.Color.WHITE
+        }
+    });
+
+    // GEO SATELLITE
+    viewer.entities.add({
+        name: "GEO Communication Satellite",
+        position: Cesium.Cartesian3.fromDegrees(80, 0, 35786000),
+        point: {
+            pixelSize: 8,
+            color: Cesium.Color.RED
+        },
+        label: {
+            text: "GEO Sat",
+            font: "13px sans-serif",
+            pixelOffset: new Cesium.Cartesian2(0, -20),
+            fillColor: Cesium.Color.WHITE
+        }
+    });
+
+</script>
+
+{% endblock %}

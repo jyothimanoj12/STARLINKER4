@@ -1,0 +1,71 @@
+{% extends "starlinker/base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Leaflet CSS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+  #map {
+    height: 600px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+</style>
+
+<div class="container mt-4">
+  <h2 class="text-center mb-3">🛰️ Live Satellite Tracking</h2>
+  <p class="text-center text-muted">
+    Real-time ISS position updated every 5 seconds
+  </p>
+
+  <div id="map"></div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // Initialize map
+  const map = L.map("map").setView([0, 0], 2);
+
+  // Map tiles
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors",
+  }).addTo(map);
+
+  // ISS marker
+  const issIcon = L.icon({
+    iconUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d0/International_Space_Station.svg",
+    iconSize: [50, 32],
+    iconAnchor: [25, 16],
+  });
+
+  let issMarker = L.marker([0, 0], { icon: issIcon }).addTo(map);
+
+  // Fetch ISS location
+  async function updateISS() {
+    try {
+      const response = await fetch("https://api.wheretheiss.at/v1/satellites/25544");
+      const data = await response.json();
+
+      const lat = data.latitude;
+      const lon = data.longitude;
+
+      issMarker.setLatLng([lat, lon]);
+      map.panTo([lat, lon], { animate: true, duration: 1 });
+
+    } catch (error) {
+      console.error("ISS fetch error:", error);
+    }
+  }
+
+  // Update every 5 seconds
+  updateISS();
+  setInterval(updateISS, 5000);
+</script>
+
+{% endblock %}

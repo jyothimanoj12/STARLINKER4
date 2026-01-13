@@ -1,0 +1,64 @@
+{% extends "starlinker/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">
+        🤖 Smart Space AI Assistant
+    </h2>
+
+    <p class="text-center text-secondary mb-4">
+        Ask about missions, astronauts, space agencies, or orbits
+    </p>
+
+    <!-- AI Card -->
+    <div class="card ai-card mx-auto">
+        <div class="card-body">
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="input-group input-group-lg mb-3">
+                    <input
+                        type="text"
+                        name="question"
+                        class="form-control"
+                        placeholder="Ask a space question..."
+                        value="{{ question }}"
+                        required
+                    >
+                    <button class="btn btn-primary" type="submit">
+                        Ask 🚀
+                    </button>
+                </div>
+            </form>
+
+            {% if answer %}
+                <div class="alert alert-success mt-3">
+                    <strong>AI Answer:</strong>
+                    <p class="mb-0">{{ answer }}</p>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="alert alert-danger mt-3">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Suggested Questions -->
+    <div class="text-center mt-4">
+        <h6 class="text-secondary">Try asking:</h6>
+        <span class="badge bg-secondary m-1">What is Chandrayaan-3?</span>
+        <span class="badge bg-secondary m-1">Explain LEO vs GEO</span>
+        <span class="badge bg-secondary m-1">Who manages the ISS?</span>
+        <span class="badge bg-secondary m-1">What does ISRO do?</span>
+    </div>
+
+</div>
+
+{% endblock %}
+
